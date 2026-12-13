@@ -5,6 +5,7 @@
 #include <iostream>
 
 class Player;
+class Item; // New
 
 class Room {
 private:
@@ -14,14 +15,18 @@ private:
     char** map; // 2D array
 
 public:
-    Room(int x, int y);  // Allocate the map
-    ~Room();             // Deallocate the map
+    Room(int x, int y);
+    ~Room();
 
     void draw(const Player& player) const;
 
     bool isWall(int x, int y) const;
 
-    // Prevent accidental copying of dynamically allocated memory
+    // Part 2: Item functions
+    void placeItem(Item* item, int x, int y);
+    char takeItem(int x, int y);
+
+    // Prevent accidental copying
     Room(const Room&) = delete;
     Room& operator=(const Room&) = delete;
 };

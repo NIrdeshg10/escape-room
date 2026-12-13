@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Room.h"
 #include "Player.h"
+#include "Item.h"
 
 using namespace std;
 
@@ -60,4 +61,25 @@ bool Room::isWall(int x, int y) const {
     }
 
     return map[y][x] == '#';
+}
+
+void Room::placeItem(Item* item, int x, int y) {
+    if (!isWall(x, y) && map[y][x] == ' ') {
+        map[y][x] = item->getId();
+    }
+}
+
+char Room::takeItem(int x, int y) {
+    if (isWall(x, y)) {
+        return 0;
+    }
+
+    if (map[y][x] == ' ') {
+        return 0;
+    }
+
+    char id = map[y][x];
+    map[y][x] = ' ';
+
+    return id;
 }

@@ -1,5 +1,6 @@
 #include "Player.h"
 #include "Room.h"
+#include "Item.h"
 
 using namespace std;
 
@@ -15,7 +16,8 @@ int Player::getX() const {
 int Player::getY() const {
     return y;
 }
-bool Player::move(char key, const Room& room) {
+
+bool Player::move(char key, Room& room) {
     int newX = x;
     int newY = y;
 
@@ -36,10 +38,22 @@ bool Player::move(char key, const Room& room) {
     }
 
     if (!room.isWall(newX, newY)) {
-    x = newX;
-    y = newY;
-    return true;
-}
+        x = newX;
+        y = newY;
+
+        // Pick up an item
+        char id = room.takeItem(x, y);
+
+        if (id != 0) {
+            inventory.addItem(new Item(id));
+        }
+
+        return true;
+    }
 
     return false;
+}
+
+void Player::displayInventory() const {
+    inventory.display();
 }
