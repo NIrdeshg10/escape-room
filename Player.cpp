@@ -57,3 +57,14 @@ bool Player::move(char key, Room& room) {
 void Player::displayInventory() const {
     inventory.display();
 }
+
+// Part 3: Reposition the player
+void Player::placeAt(int x, int y) {
+    this->x = x;
+    this->y = y;
+}
+
+// Part 3: Check if the player has an item
+bool Player::hasItem(char id) const {
+    return inventory.hasItem(id);
+}
