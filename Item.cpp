@@ -22,6 +22,9 @@ string Item::getNameFromId(char id) {
     else if (id == 'c') {
         return "coin";
     }
+    else if (id == 'p') {
+        return "potion";
+    }
     else {
         return "unknown";
     }
